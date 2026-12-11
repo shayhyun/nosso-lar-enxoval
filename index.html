@@ -4,23 +4,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="theme-color" content="#667044">
   <meta name="description" content="Organize seu enxoval e acompanhe cada conquista do seu novo lar.">
 
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Nosso Lar">
+
   <title>Nosso Lar | Meu Enxoval</title>
 
+  <!-- Ícones do aplicativo -->
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagens/icon-192.png">
+  <link rel="apple-touch-icon" href="./imagens/icon-192.png">
+
+  <!-- Manifesto PWA -->
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- Fontes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <!-- CSS -->
+  <link rel="stylesheet" href="./style.css">
 
   <!-- Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- JavaScript do projeto: carregar apenas uma vez -->
-  <script src="script.js" defer></script>
+  <!-- JavaScript principal -->
+  <script src="./script.js" defer></script>
 </head>
 
 <body>
@@ -260,5 +274,22 @@
 
   </dialog>
 
+  <!-- REGISTRO DO APLICATIVO PWA -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("./service-worker.js")
+          .then(() => {
+            console.log("Nosso Lar: aplicativo preparado!");
+          })
+          .catch((error) => {
+            console.error("Erro ao registrar aplicativo:", error);
+          });
+      });
+    }
+  </script>
+
 </body>
 </html>
+
