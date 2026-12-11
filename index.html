@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#667044">
+  <meta name="description" content="Organize seu enxoval e acompanhe cada conquista do seu novo lar.">
+
+  <title>Nosso Lar | Meu Enxoval</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- JavaScript do projeto: carregar apenas uma vez -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">⌂</span>
+      <span>NOSSO LAR</span>
+    </a>
+
+    <span class="top-note">um cantinho para chamar de nosso</span>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">NOSSA NOVA HISTÓRIA COMEÇA AQUI</span>
+
+        <h1>Meu <em>enxoval</em></h1>
+
+        <p>Cada pequeno detalhe é mais um passo para construir nosso lar.</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <span class="sun"></span>
+        <span class="plant">❧</span>
+        <span class="house">⌂</span>
+      </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section class="auth-card" id="auth-section">
+
+      <span class="eyebrow">NOSSO CANTINHO</span>
+
+      <h2>Entrar na nossa checklist</h2>
+
+      <p class="auth-intro">
+        Faça login para acessar e atualizar a lista compartilhada.
+      </p>
+
+      <form id="login-form">
+
+        <label for="login-email">E-mail</label>
+
+        <input
+          id="login-email"
+          type="email"
+          autocomplete="username"
+          placeholder="seuemail@exemplo.com"
+          required
+        >
+
+        <label for="login-password">Senha</label>
+
+        <input
+          id="login-password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Sua senha"
+          required
+        >
+
+        <button class="save-button auth-submit" type="submit">
+          Entrar
+        </button>
+
+      </form>
+
+      <p id="auth-message" class="auth-message" role="status"></p>
+
+    </section>
+
+    <!-- APLICAÇÃO -->
+    <div id="app-content" hidden>
+
+      <div class="signed-in-bar">
+
+        <span id="signed-in-email"></span>
+
+        <button id="logout-button" class="logout-button" type="button">
+          Sair
+        </button>
+
+      </div>
+
+      <!-- PROGRESSO -->
+      <section class="progress-card">
+
+        <div class="progress-top">
+
+          <div>
+            <span class="eyebrow">ACOMPANHAMENTO</span>
+            <h2>Nosso progresso</h2>
+          </div>
+
+          <strong id="progress-percent">0%</strong>
+
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="progress-bottom">
+
+          <span id="progress-count">
+            0 de 0 itens concluídos
+          </span>
+
+          <span id="remaining-count">
+            Vamos começar?
+          </span>
+
+        </div>
+
+      </section>
+
+      <!-- CHECKLIST -->
+      <section class="checklist-section">
+
+        <div class="section-heading">
+
+          <div>
+            <span class="eyebrow">TUDO NO SEU TEMPO</span>
+            <h2>Checklist por ambiente</h2>
+          </div>
+
+          <button class="add-button" id="open-add" type="button">
+            <span>＋</span> Adicionar item
+          </button>
+
+        </div>
+
+        <!-- CATEGORIAS -->
+        <div
+          class="category-tabs"
+          id="category-tabs"
+          aria-label="Categorias do enxoval"
+        ></div>
+
+        <!-- TÍTULO DA CATEGORIA -->
+        <div class="list-heading">
+
+          <div>
+            <h3 id="active-category-title">Cozinha</h3>
+            <p id="active-category-subtitle"></p>
+          </div>
+
+          <span class="category-count" id="category-count">
+            0/0
+          </span>
+
+        </div>
+
+        <!-- ITENS -->
+        <div class="items-list" id="items-list"></div>
+
+        <p class="empty-state" id="empty-state" hidden>
+          Nenhum item por aqui ainda. Adicione o primeiro! 🌿
+        </p>
+
+      </section>
+
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer>
+
+      <span>Feito com carinho para o nosso futuro lar</span>
+
+      <span class="footer-heart">♥</span>
+
+    </footer>
+
+  </main>
+
+  <!-- JANELA PARA ADICIONAR ITEM -->
+  <dialog id="add-dialog">
+
+    <form id="add-form">
+
+      <div class="dialog-heading">
+
+        <div>
+          <span class="eyebrow">NOVO ITEM</span>
+          <h2>O que vamos incluir?</h2>
+        </div>
+
+        <button
+          class="close-button"
+          type="button"
+          id="close-dialog"
+          aria-label="Fechar"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <label for="item-name">Nome do item</label>
+
+      <input
+        id="item-name"
+        name="item-name"
+        type="text"
+        maxlength="70"
+        placeholder="Ex.: Jogo de panelas"
+        required
+      >
+
+      <label for="item-category">Ambiente</label>
+
+      <select
+        id="item-category"
+        name="item-category"
+      ></select>
+
+      <div class="dialog-actions">
+
+        <button
+          class="cancel-button"
+          type="button"
+          id="cancel-add"
+        >
+          Cancelar
+        </button>
+
+        <button class="save-button" type="submit">
+          Adicionar à lista
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+</body>
+</html>
